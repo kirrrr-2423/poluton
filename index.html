@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Меняйте тональность MP3 без изменения темпа. Бесплатно, прямо в браузере.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101114">
+  <title>Полутон — меняйте тональность MP3</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href="./"><img src="./icon.svg" width="34" height="34" alt="">Полутон<span>.</span></a>
+    <span class="privacy"><span class="dot" aria-hidden="true"></span>Обработка на устройстве</span>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">АУДИОИНСТРУМЕНТ <span aria-hidden="true">/</span> 01</p>
+        <h1 id="page-title">Другая тональность.<br><em>Тот же темп.</em></h1>
+        <p class="lead">Подстройте песню под свой голос. Сдвиньте ноты вверх или вниз — скорость записи не изменится.</p>
+      </div>
+      <svg class="wave" viewBox="0 0 360 180" fill="none" aria-hidden="true">
+        <defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" stroke="#292d32" stroke-width="1"/></pattern></defs>
+        <rect width="360" height="180" fill="url(#grid)"/>
+        <path d="M0 90h360" stroke="#555e50" stroke-dasharray="3 7"/>
+        <path d="M14 86v8m13-12v16m13-21v26m13-39v52m13-65v78m13-103v128m13-115v102m13-83v64m13-46v28m13-22v16m13-26v36m13-48v60m13-75v90m13-114v138m13-119v100m13-82v64m13-57v50m13-35v20m13-17v14m13-25v36m13-46v56m13-66v76m13-64v52m13-39v26m13-19v12m13-9v6" stroke="#d5fa87" stroke-linecap="round" stroke-width="3"/>
+      </svg>
+    </section>
+
+    <section class="studio" aria-label="Конвертер тональности">
+      <div class="panel">
+        <h2><span class="step">01</span> Исходная запись</h2>
+        <div class="drop" id="drop">
+          <span class="drop-icon" aria-hidden="true">↥</span>
+          <strong id="file-name">Перетащите MP3 сюда</strong>
+          <span id="file-info" class="muted">До 20 МБ и 5 минут</span>
+          <input type="file" id="file" accept=".mp3,audio/mpeg" hidden>
+          <button type="button" class="secondary" id="pick">Выбрать файл</button>
+        </div>
+      </div>
+      <div class="panel tune">
+        <h2><span class="step">02</span> Сдвиг тональности</h2>
+        <div class="control-row">
+          <button type="button" class="adjust" id="minus" aria-label="Понизить на полутон">−</button>
+          <div class="reading"><output id="shift-value" for="shift">−2</output><span>полутонов</span></div>
+          <button type="button" class="adjust" id="plus" aria-label="Повысить на полутон">+</button>
+        </div>
+        <input type="range" id="shift" min="-6" max="6" value="-2" step="1" aria-label="Сдвиг в полутонах">
+        <div class="scale" aria-hidden="true"><span>−6 · ниже</span><span>0</span><span>выше · +6</span></div>
+        <p class="hint">Если высокие ноты даются тяжело, начните с −2.</p>
+      </div>
+      <div class="action-bar">
+        <div>
+          <p id="status" role="status">Выберите MP3, чтобы начать.</p>
+          <progress id="progress" value="0" max="100" aria-label="Ход обработки" hidden></progress>
+        </div>
+        <button type="button" id="cancel" class="secondary" hidden>Отменить</button>
+        <button type="button" id="convert" class="primary" disabled>Сменить тональность <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section class="result" id="result" aria-labelledby="result-title" hidden>
+      <div><h2 id="result-title">Новая версия готова</h2><p id="result-info" class="muted"></p></div>
+      <audio id="player" controls preload="metadata" aria-label="Прослушать изменённую запись"></audio>
+      <a id="download" class="primary" download>Скачать MP3 <span aria-hidden="true">↓</span></a>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>Файлы не отправляются на сервер.</span><span><a href="./licenses.html">Лицензии</a> · <a href="https://github.com/kirrrr-2423/poluton">Исходный код ↗</a></span></footer>
+</body>
+</html>
